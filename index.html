@@ -1,0 +1,313 @@
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veena Store | متجر فينا</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e67e22;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* الهيدر والشريط العلوي */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav a {
+            margin-right: 20px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* الواجهة الرئيسية */
+        .hero {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #d35400;
+            transform: translateY(-2px);
+        }
+
+        /* قسم المنتجات */
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            text-align: center;
+            padding-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .product-card h3 {
+            margin: 15px 0 8px;
+            color: var(--primary-color);
+        }
+
+        .product-card p {
+            color: #666;
+            font-size: 0.95rem;
+            padding: 0 15px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        /* قسم التواصل وفيسبوك */
+        .contact {
+            background: white;
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        .fb-btn {
+            background-color: #1877f2;
+            margin-top: 15px;
+        }
+
+        .fb-btn:hover {
+            background-color: #145dbf;
+        }
+
+        /* قسم الموقع الجغرافي */
+        .location-section {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .address-box {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            border-right: 4px solid var(--accent-color);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 360px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .map-btn {
+            background-color: #27ae60;
+        }
+
+        .map-btn:hover {
+            background-color: #219150;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 0.95rem;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Veena Store</a>
+        <nav>
+            <a href="#home">الرئيسية</a>
+            <a href="#products">المنتجات</a>
+            <a href="#contact">تواصل معنا</a>
+            <a href="#location">موقعنا</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>أهلاً بكم في Veena Store</h1>
+        <p>تشكيلة مميزة من المنتجات المختارة بعناية لتناسب ذوقكم</p>
+        <a href="#products" class="btn">تصفح المنتجات</a>
+    </section>
+
+    <section class="container" id="products">
+        <h2 class="section-title">أحدث المنتجات</h2>
+        <div class="products-grid">
+            <!-- منتج 1 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/400x300?text=Product+1" alt="اسم المنتج 1">
+                <h3>اسم المنتج الأول</h3>
+                <p>وصف مختصر للمنتج ومميزاته الأساسية.</p>
+                <span class="price">000 ل.س</span>
+                <a href="https://www.facebook.com/people/veena-store/61575382935353/" target="_blank" class="btn">اطلب عبر فيسبوك</a>
+            </div>
+
+            <!-- منتج 2 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/400x300?text=Product+2" alt="اسم المنتج 2">
+                <h3>اسم المنتج الثاني</h3>
+                <p>وصف مختصر للمنتج ومميزاته الأساسية.</p>
+                <span class="price">000 ل.س</span>
+                <a href="https://www.facebook.com/people/veena-store/61575382935353/" target="_blank" class="btn">اطلب عبر فيسبوك</a>
+            </div>
+
+            <!-- منتج 3 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/400x300?text=Product+3" alt="اسم المنتج 3">
+                <h3>اسم المنتج الثالث</h3>
+                <p>وصف مختصر للمنتج ومميزاته الأساسية.</p>
+                <span class="price">000 ل.س</span>
+                <a href="https://www.facebook.com/people/veena-store/61575382935353/" target="_blank" class="btn">اطلب عبر فيسبوك</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">تواصل معنا</h2>
+        <p>للطلب والاستفسار، يمكنكم مراسلتنا مباشرة عبر صفحتنا على فيسبوك</p>
+        <a href="https://www.facebook.com/people/veena-store/61575382935353/" target="_blank" class="btn fb-btn">زيارة صفحتنا على فيسبوك</a>
+    </section>
+
+    <section class="location-section" id="location">
+        <h2 class="section-title">موقعنا الجغرافي</h2>
+        <div class="address-box">
+            <strong>دمشق - حي الميدان</strong> _ مقابل سنتر الملائكة _ بناء بن المهايني (آخر محل ع زاوية)
+        </div>
+        <div class="map-container">
+            <iframe 
+                src="https://maps.google.com/maps?q=Al+Midan,+Damascus,+Syria&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=حي+الميدان+سنتر+الملائكة+دمشق" target="_blank" class="btn map-btn">فتح الموقع في خرائط جوجل</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Veena Store - جميع الحقوق محفوظة</p>
+        <p style="font-size: 0.85rem; opacity: 0.85; margin-top: 5px;">دمشق - حي الميدان، مقابل سنتر الملائكة، بناء بن المهايني</p>
+    </footer>
+
+</body>
+</html>
