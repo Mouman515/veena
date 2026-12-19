@@ -2,13 +2,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veena Store | متجر فينا</title>
+    <title>Veena Store | متجر فينا للحقائب</title>
+    <!-- ضع logo.png في نفس مجلد index.html (أو استبدل href بسلسلة data:image/png;base64,... إذا أردت التضمين المباشر) -->
+    <link rel="icon" type="image/png" href="logo.png">
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --accent-color: #e67e22;
-            --bg-color: #f8f9fa;
-            --text-color: #333;
+            --bg-cream: #f7f1e6;
+            --bg-beige: #e8d8c0;
+            --card-bg: #fffaf3;
+            --primary-black: #1a1612;
+            --primary-soft: #2b241d;
+            --gold-main: #c9a227;
+            --gold-dark: #9c7a1f;
+            --gold-light: #e6cfa3;
+            --text-color: #2b241d;
+            --text-muted: #6b5746;
+            --border-color: #dfd0ba;
+            --danger-color: #b91c1c;
         }
 
         * {
@@ -19,183 +29,560 @@
         }
 
         body {
-            background-color: var(--bg-color);
+            background: linear-gradient(135deg, #fbf7f0 0%, #f3e6d3 50%, #e8d5bd 100%);
+            background-attachment: fixed;
             color: var(--text-color);
             line-height: 1.6;
         }
 
-        /* الهيدر والشريط العلوي */
+        /* الترويسة: اللوغو على اليمين، الاسم في المنتصف، سلة المشتريات على اليسار */
         header {
-            background-color: #ffffff;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
-            padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
+            background: linear-gradient(90deg, #f7efe2 0%, #fffaf2 50%, #f2e4d0 100%);
+            box-shadow: 0 3px 12px rgba(26, 22, 18, 0.08);
+            border-bottom: 2px solid var(--gold-main);
+            padding: 12px 4%;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 1000;
         }
 
-        .logo {
-            font-size: 1.6rem;
+        .header-logo {
+            justify-self: start;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .header-logo img {
+            height: 54px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .site-title {
+            justify-self: center;
+            font-size: 1.9rem;
             font-weight: bold;
-            color: var(--primary-color);
+            color: var(--primary-black);
+            letter-spacing: 0.6px;
             text-decoration: none;
         }
 
-        nav a {
-            margin-right: 20px;
-            text-decoration: none;
-            color: var(--text-color);
-            font-weight: 500;
-            transition: color 0.3s;
+        .cart-btn {
+            justify-self: end;
+            position: relative;
+            background: var(--primary-black);
+            border: 1.5px solid var(--gold-main);
+            border-radius: 10px;
+            padding: 8px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--gold-light);
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
         }
 
-        nav a:hover {
-            color: var(--accent-color);
+        .cart-btn:hover {
+            background: var(--primary-soft);
+            transform: translateY(-1px);
         }
 
-        /* الواجهة الرئيسية */
-        .hero {
-            background: linear-gradient(135deg, #2c3e50, #4ca1af);
-            color: white;
-            text-align: center;
-            padding: 90px 20px;
+        .cart-icon {
+            width: 22px;
+            height: 22px;
+            stroke: var(--gold-main);
         }
 
-        .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 15px;
+        .cart-badge {
+            background-color: var(--gold-main);
+            color: var(--primary-black);
+            font-size: 0.78rem;
+            font-weight: bold;
+            min-width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
         }
 
-        .hero p {
+        .page-layout {
+            max-width: 1320px;
+            margin: 25px auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .sidebar {
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 14px rgba(43, 36, 29, 0.06);
+            position: sticky;
+            top: 90px;
+        }
+
+        .sidebar h3 {
+            color: var(--primary-black);
             font-size: 1.2rem;
-            margin-bottom: 30px;
-            opacity: 0.9;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gold-main);
         }
 
-        .btn {
-            display: inline-block;
-            background-color: var(--accent-color);
-            color: white;
-            padding: 12px 30px;
-            border-radius: 25px;
-            text-decoration: none;
+        .category-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .category-list button {
+            width: 100%;
+            text-align: right;
+            background: #f6ede0;
+            border: 1px solid var(--border-color);
+            color: var(--primary-black);
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.98rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .category-list button:hover {
+            background-color: #ecdec9;
+            border-color: var(--gold-main);
+            transform: translateX(-4px);
+        }
+
+        .category-list button.active {
+            background: linear-gradient(135deg, #1a1612, #322920);
+            color: var(--gold-light);
+            border-color: var(--gold-main);
             font-weight: bold;
-            transition: transform 0.2s, background-color 0.3s;
         }
 
-        .btn:hover {
-            background-color: #d35400;
-            transform: translateY(-2px);
+        .main-content {
+            min-width: 0;
         }
 
-        /* قسم المنتجات */
-        .container {
-            max-width: 1100px;
-            margin: 50px auto;
-            padding: 0 20px;
-        }
-
-        .section-title {
+        .hero-banner {
+            background: linear-gradient(135deg, #1a1612 0%, #2f261e 65%, #4a3b2c 100%);
+            color: #fbf7f0;
+            border-radius: 14px;
+            padding: 38px 25px;
             text-align: center;
-            font-size: 2rem;
-            color: var(--primary-color);
-            margin-bottom: 40px;
+            margin-bottom: 25px;
+            border: 1px solid var(--gold-main);
+            box-shadow: 0 6px 18px rgba(26, 22, 18, 0.14);
+        }
+
+        .hero-banner h1 {
+            font-size: 2.1rem;
+            margin-bottom: 8px;
+            color: var(--gold-light);
+        }
+
+        .hero-banner p {
+            font-size: 1.05rem;
+            opacity: 0.92;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 1.55rem;
+            color: var(--primary-black);
+        }
+
+        .products-count {
+            background: #ecdec9;
+            color: var(--primary-black);
+            border: 1px solid var(--gold-main);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: bold;
         }
 
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
         }
 
         .product-card {
-            background: white;
-            border-radius: 10px;
+            background: var(--card-bg);
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-            text-align: center;
-            padding-bottom: 20px;
-            transition: transform 0.3s;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(43, 36, 29, 0.06);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .product-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
+            border-color: var(--gold-main);
+            box-shadow: 0 8px 20px rgba(43, 36, 29, 0.12);
         }
 
         .product-card img {
             width: 100%;
-            height: 220px;
+            height: 190px;
             object-fit: cover;
-            background-color: #eee;
+            background-color: #e8d8c0;
         }
 
-        .product-card h3 {
-            margin: 15px 0 8px;
-            color: var(--primary-color);
+        .product-info {
+            padding: 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
         }
 
-        .product-card p {
-            color: #666;
-            font-size: 0.95rem;
-            padding: 0 15px;
-            margin-bottom: 12px;
+        .product-info h3 {
+            font-size: 1.05rem;
+            color: var(--primary-black);
+            margin-bottom: 6px;
+        }
+
+        .product-info p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            flex-grow: 1;
         }
 
         .price {
-            font-size: 1.2rem;
+            font-size: 1.12rem;
             font-weight: bold;
-            color: var(--accent-color);
-            display: block;
+            color: var(--gold-dark);
+            margin-bottom: 12px;
+        }
+
+        .order-btn {
+            display: inline-block;
+            width: 100%;
+            background: linear-gradient(135deg, #1a1612, #2f261e);
+            color: var(--gold-light);
+            border: 1px solid var(--gold-main);
+            padding: 10px 12px;
+            border-radius: 7px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .order-btn:hover {
+            background: linear-gradient(135deg, #c9a227, #a8851d);
+            color: var(--primary-black);
+            transform: scale(1.02);
+        }
+
+        .all-products-fb {
+            text-align: center;
+            margin-top: 30px;
+            padding: 24px 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 3px 10px rgba(43, 36, 29, 0.05);
+        }
+
+        .all-products-fb p {
+            margin-bottom: 14px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary-black);
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .btn-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #1877f2;
+            color: white;
+            padding: 11px 26px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn-large:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
+        }
+
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .phone-numbers {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: linear-gradient(135deg, #1a1612, #2f261e);
+            color: var(--gold-light);
+            padding: 12px 22px;
+            border-radius: 30px;
+            border: 1px solid var(--gold-main);
+            max-width: fit-content;
+            margin: 0 auto;
+        }
+
+        .phone-numbers a {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.05rem;
+            direction: ltr;
+            display: inline-block;
+            transition: color 0.2s;
+        }
+
+        .phone-numbers a:hover {
+            color: var(--gold-main);
+        }
+
+        .phone-sep {
+            color: var(--gold-main);
+            font-weight: bold;
+        }
+
+        .cart-page {
+            display: none;
+            max-width: 960px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .cart-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 16px rgba(43, 36, 29, 0.08);
+        }
+
+        .cart-page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold-main);
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cart-page-header h2 {
+            color: var(--primary-black);
+            font-size: 1.6rem;
+        }
+
+        .back-btn {
+            background: #ecdec9;
+            color: var(--primary-black);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #dfd0ba;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .cart-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            background: #f6ede0;
+            flex-wrap: wrap;
+        }
+
+        .cart-item img {
+            width: 85px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .cart-item-details h4 {
+            color: var(--primary-black);
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-details .item-cat {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .cart-item-details .item-price {
+            color: var(--gold-dark);
+            font-weight: bold;
+            margin-top: 3px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-controls button {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--primary-black);
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .qty-controls span {
+            min-width: 24px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            background: #fee2e2;
+            color: var(--danger-color);
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            background: #fecaca;
+        }
+
+        .cart-footer-action {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .messenger-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #0084ff, #00c6ff);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 36px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 132, 255, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .messenger-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 132, 255, 0.45);
+        }
+
+        .location-section {
+            max-width: 1320px;
+            margin: 40px auto 20px;
+            padding: 0 15px;
+            text-align: center;
+        }
+
+        .location-section h2 {
+            font-size: 1.7rem;
+            color: var(--primary-black);
             margin-bottom: 15px;
         }
 
-        /* قسم التواصل وفيسبوك */
-        .contact {
-            background: white;
-            padding: 50px 20px;
-            text-align: center;
-            margin-top: 40px;
-            border-top: 1px solid #eee;
-        }
-
-        .fb-btn {
-            background-color: #1877f2;
-            margin-top: 15px;
-        }
-
-        .fb-btn:hover {
-            background-color: #145dbf;
-        }
-
-        /* قسم الموقع الجغرافي */
-        .location-section {
-            max-width: 1100px;
-            margin: 50px auto;
-            padding: 0 20px;
-            text-align: center;
-        }
-
         .address-box {
-            background: #ffffff;
-            padding: 20px;
+            background: var(--card-bg);
+            padding: 18px;
             border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-            color: var(--primary-color);
-            border-right: 4px solid var(--accent-color);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 3px 10px rgba(43, 36, 29, 0.05);
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+            color: var(--primary-black);
+            border-right: 4px solid var(--gold-main);
         }
 
         .map-container {
             width: 100%;
-            height: 360px;
-            border-radius: 10px;
+            height: 340px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 10px rgba(43, 36, 29, 0.08);
+            margin-bottom: 16px;
         }
 
         .map-container iframe {
@@ -205,29 +592,92 @@
         }
 
         .map-btn {
-            background-color: #27ae60;
+            display: inline-block;
+            background: linear-gradient(135deg, #1a1612, #2f261e);
+            color: var(--gold-light);
+            border: 1px solid var(--gold-main);
+            padding: 11px 26px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.25s;
         }
 
         .map-btn:hover {
-            background-color: #219150;
+            background: linear-gradient(135deg, #c9a227, #a8851d);
+            color: var(--primary-black);
         }
 
         footer {
-            background-color: var(--primary-color);
-            color: white;
+            background: linear-gradient(90deg, #1a1612 0%, #2b241d 50%, #1a1612 100%);
+            color: var(--gold-light);
+            border-top: 2px solid var(--gold-main);
             text-align: center;
-            padding: 25px 20px;
-            font-size: 0.95rem;
-            margin-top: 40px;
+            padding: 24px 15px;
+            margin-top: 35px;
+            font-size: 0.94rem;
         }
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 10px;
+        .footer-contacts {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-contacts a {
+            color: var(--gold-main);
+            text-decoration: none;
+            font-weight: bold;
+            direction: ltr;
+        }
+
+        .footer-contacts a:hover {
+            text-decoration: underline;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--primary-black);
+            color: var(--gold-light);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+            border: 1px solid var(--gold-main);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 850px) {
+            .page-layout {
+                grid-template-columns: 1fr;
             }
-            .hero h1 {
-                font-size: 2rem;
+            .sidebar {
+                position: static;
+            }
+            .category-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            .site-title {
+                font-size: 1.4rem;
+            }
+            .header-logo img {
+                height: 42px;
+            }
+            .cart-text {
+                display: none;
             }
         }
     </style>
@@ -235,79 +685,291 @@
 <body>
 
     <header>
-        <a href="#" class="logo">Veena Store</a>
-        <nav>
-            <a href="#home">الرئيسية</a>
-            <a href="#products">المنتجات</a>
-            <a href="#contact">تواصل معنا</a>
-            <a href="#location">موقعنا</a>
-        </nav>
+        <a href="#" class="header-logo" onclick="openStoreView('home'); return false;">
+            <img src="logo.png" alt="شعار Veena Store">
+        </a>
+        <a href="#" class="site-title" onclick="openStoreView('home'); return false;">Veena Store</a>
+        <button class="cart-btn" onclick="openCartPage()" aria-label="سلة المشتريات">
+            <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="cart-text">السلة</span>
+            <span class="cart-badge" id="cartBadge">0</span>
+        </button>
     </header>
 
-    <section class="hero" id="home">
-        <h1>أهلاً بكم في Veena Store</h1>
-        <p>تشكيلة مميزة من المنتجات المختارة بعناية لتناسب ذوقكم</p>
-        <a href="#products" class="btn">تصفح المنتجات</a>
-    </section>
+    <div id="storeView">
+        <div class="page-layout">
+            <aside class="sidebar">
+                <h3>أقسام المنتجات</h3>
+                <ul class="category-list" id="categoryMenu">
+                    <li><button class="active" data-cat="home" onclick="showCategory('home')">الصفحة الرئيسية</button></li>
+                    <li><button data-cat="women" onclick="showCategory('women')">1. شناتي نسواني</button></li>
+                    <li><button data-cat="girls" onclick="showCategory('girls')">2. شناتي بناتي</button></li>
+                    <li><button data-cat="evening" onclick="showCategory('evening')">3. شناتي سهرة</button></li>
+                    <li><button data-cat="men" onclick="showCategory('men')">4. شناتي رجالي</button></li>
+                    <li><button data-cat="travel" onclick="showCategory('travel')">5. شناتي سفر</button></li>
+                    <li><button data-cat="sport" onclick="showCategory('sport')">6. شناتي رياضة</button></li>
+                    <li><button data-cat="laptop" onclick="showCategory('laptop')">7. شناتي لابتوب والأجهزة اللوحية</button></li>
+                </ul>
+            </aside>
 
-    <section class="container" id="products">
-        <h2 class="section-title">أحدث المنتجات</h2>
-        <div class="products-grid">
-            <!-- منتج 1 -->
-            <div class="product-card">
-                <img src="https://via.placeholder.com/400x300?text=Product+1" alt="اسم المنتج 1">
-                <h3>اسم المنتج الأول</h3>
-                <p>وصف مختصر للمنتج ومميزاته الأساسية.</p>
-                <span class="price">000 ل.س</span>
-                <a href="https://www.facebook.com/people/veena-store/61575382935353/" target="_blank" class="btn">اطلب عبر فيسبوك</a>
+            <main class="main-content">
+                <div class="hero-banner" id="heroBanner">
+                    <h1>أهلاً بكم في Veena Store</h1>
+                    <p>أحدث وأرقى تشكيلات الحقائب النسائية والرجالية وحقائب السفر واللابتوب</p>
+                </div>
+
+                <div class="section-header">
+                    <h2 id="sectionTitle">منتجات مختارة من المتجر</h2>
+                    <span class="products-count" id="productsCount">6 منتجات</span>
+                </div>
+
+                <div class="products-grid" id="productsGrid"></div>
+
+                <div class="all-products-fb" id="homeContactBox">
+                    <p>تواصل معنا عبر</p>
+                    <div class="social-buttons">
+                        <a href="https://www.facebook.com/people/veena-store/61575382935353/" target="_blank" class="btn-large">فيسبوك: veena store</a>
+                        <a href="https://www.instagram.com/veena_store/" target="_blank" class="btn-large btn-instagram">إنستغرام: veena store</a>
+                    </div>
+                    <div class="phone-numbers">
+                        <span>📞</span>
+                        <a href="tel:0936002436">0936002436</a>
+                        <span class="phone-sep">-</span>
+                        <a href="tel:0988834376">0988834376</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <section class="location-section" id="location">
+            <h2>موقعنا الجغرافي</h2>
+            <div class="address-box">
+                <strong>دمشق - حي الميدان</strong> _ مقابل سنتر الملائكة _ بناء بن المهايني (آخر محل ع زاوية)
+            </div>
+            <div class="map-container">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Al+Midan,+Damascus,+Syria&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=حي+الميدان+سنتر+الملائكة+دمشق" target="_blank" class="map-btn">فتح الموقع في خرائط جوجل</a>
+        </section>
+    </div>
+
+    <section class="cart-page" id="cartPage">
+        <div class="cart-card">
+            <div class="cart-page-header">
+                <h2>سلة المشتريات</h2>
+                <button class="back-btn" onclick="openStoreView()">&rarr; العودة للتسوق</button>
             </div>
 
-            <!-- منتج 2 -->
-            <div class="product-card">
-                <img src="https://via.placeholder.com/400x300?text=Product+2" alt="اسم المنتج 2">
-                <h3>اسم المنتج الثاني</h3>
-                <p>وصف مختصر للمنتج ومميزاته الأساسية.</p>
-                <span class="price">000 ل.س</span>
-                <a href="https://www.facebook.com/people/veena-store/61575382935353/" target="_blank" class="btn">اطلب عبر فيسبوك</a>
-            </div>
+            <div id="cartItemsContainer"></div>
 
-            <!-- منتج 3 -->
-            <div class="product-card">
-                <img src="https://via.placeholder.com/400x300?text=Product+3" alt="اسم المنتج 3">
-                <h3>اسم المنتج الثالث</h3>
-                <p>وصف مختصر للمنتج ومميزاته الأساسية.</p>
-                <span class="price">000 ل.س</span>
-                <a href="https://www.facebook.com/people/veena-store/61575382935353/" target="_blank" class="btn">اطلب عبر فيسبوك</a>
+            <div class="cart-footer-action">
+                <a href="https://www.messenger.com/t/1028290253709084" target="_blank" class="messenger-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.9 1.44 5.49 3.7 7.19V22l3.43-1.88c.91.25 1.87.38 2.87.38 5.52 0 10-4.14 10-9.25S17.52 2 12 2zm1.07 12.46l-2.55-2.72-4.98 2.72 5.48-5.82 2.61 2.72 4.92-2.72-5.48 5.82z"/>
+                    </svg>
+                    <span>إتمام الطلب عبر ماسنجر</span>
+                </a>
             </div>
         </div>
-    </section>
-
-    <section class="contact" id="contact">
-        <h2 class="section-title">تواصل معنا</h2>
-        <p>للطلب والاستفسار، يمكنكم مراسلتنا مباشرة عبر صفحتنا على فيسبوك</p>
-        <a href="https://www.facebook.com/people/veena-store/61575382935353/" target="_blank" class="btn fb-btn">زيارة صفحتنا على فيسبوك</a>
-    </section>
-
-    <section class="location-section" id="location">
-        <h2 class="section-title">موقعنا الجغرافي</h2>
-        <div class="address-box">
-            <strong>دمشق - حي الميدان</strong> _ مقابل سنتر الملائكة _ بناء بن المهايني (آخر محل ع زاوية)
-        </div>
-        <div class="map-container">
-            <iframe 
-                src="https://maps.google.com/maps?q=Al+Midan,+Damascus,+Syria&t=&z=16&ie=UTF8&iwloc=&output=embed" 
-                allowfullscreen="" 
-                loading="lazy" 
-                referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-        </div>
-        <a href="https://www.google.com/maps/search/?api=1&query=حي+الميدان+سنتر+الملائكة+دمشق" target="_blank" class="btn map-btn">فتح الموقع في خرائط جوجل</a>
     </section>
 
     <footer>
         <p>&copy; 2026 Veena Store - جميع الحقوق محفوظة</p>
-        <p style="font-size: 0.85rem; opacity: 0.85; margin-top: 5px;">دمشق - حي الميدان، مقابل سنتر الملائكة، بناء بن المهايني</p>
+        <p style="opacity: 0.85; margin-top: 5px;">دمشق - حي الميدان، مقابل سنتر الملائكة، بناء بن المهايني</p>
+        <div class="footer-contacts">
+            <a href="tel:0936002436">0936002436</a>
+            <span>|</span>
+            <a href="tel:0988834376">0988834376</a>
+            <span>|</span>
+            <a href="https://www.facebook.com/people/veena-store/61575382935353/" target="_blank">Facebook</a>
+            <span>|</span>
+            <a href="https://www.instagram.com/veena_store/" target="_blank">Instagram</a>
+        </div>
     </footer>
 
+    <div class="toast" id="toast">تمت إضافة المنتج إلى السلة بنجاح</div>
+
+    <script>
+        const categoryNames = {
+            home: "منتجات مختارة من المتجر",
+            women: "شناتي نسواني",
+            girls: "شناتي بناتي",
+            evening: "شناتي سهرة",
+            men: "شناتي رجالي",
+            travel: "شناتي سفر",
+            sport: "شناتي رياضة",
+            laptop: "شناتي لابتوب والأجهزة اللوحية"
+        };
+
+        function generateProducts(prefix, label, count) {
+            const items = [];
+            for (let i = 1; i <= count; i++) {
+                items.push({
+                    id: `${label}-${i}`,
+                    category: label,
+                    name: `${prefix} موديل ${i}`,
+                    desc: `خامة ممتازة وتصميم عصري عملي مناسب للاستخدام اليومي (${label}).`,
+                    price: `000 ل.س`,
+                    img: `https://via.placeholder.com/400x320/e8d8c0/2b241d?text=${encodeURIComponent(label + ' ' + i)}`
+                });
+            }
+            return items;
+        }
+
+        const productsData = {
+            home: [
+                { id: "home-1", category: "منتجات مختارة", name: "شنطة نسوانية كلاسيك", desc: "جلد فاخر مع حزام كتف قابل للتعديل.", price: "000 ل.س", img: "https://via.placeholder.com/400x320/e8d8c0/2b241d?text=Women+Bag" },
+                { id: "home-2", category: "منتجات مختارة", name: "شنطة سهرة مرصعة", desc: "تصميم أنيق للمناسبات والحفلات.", price: "000 ل.س", img: "https://via.placeholder.com/400x320/e8d8c0/2b241d?text=Evening+Bag" },
+                { id: "home-3", category: "منتجات مختارة", name: "شنطة رجالي كروس", desc: "عملية ومناسبة للعمل والمشاوير اليومية.", price: "000 ل.س", img: "https://via.placeholder.com/400x320/e8d8c0/2b241d?text=Men+Bag" },
+                { id: "home-4", category: "منتجات مختارة", name: "شنطة سفر متوسطة", desc: "هيكل متين وعجلات سلسة 360 درجة.", price: "000 ل.س", img: "https://via.placeholder.com/400x320/e8d8c0/2b241d?text=Travel+Bag" },
+                { id: "home-5", category: "منتجات مختارة", name: "شنطة رياضة واسعة", desc: "مقاومة للماء مع جيب خاص للأحذية.", price: "000 ل.س", img: "https://via.placeholder.com/400x320/e8d8c0/2b241d?text=Sport+Bag" },
+                { id: "home-6", category: "منتجات مختارة", name: "شنطة لابتوب مبطنة", desc: "حماية كاملة للأجهزة حتى قياس 15.6 إنش.", price: "000 ل.س", img: "https://via.placeholder.com/400x320/e8d8c0/2b241d?text=Laptop+Bag" }
+            ],
+            women: generateProducts("شنطة نسوانية", "شناتي نسواني", 10),
+            girls: generateProducts("شنطة بناتي", "شناتي بناتي", 10),
+            evening: generateProducts("شنطة سهرة", "شناتي سهرة", 10),
+            men: generateProducts("شنطة رجالي", "شناتي رجالي", 10),
+            travel: generateProducts("شنطة سفر", "شناتي سفر", 10),
+            sport: generateProducts("شنطة رياضة", "شناتي رياضة", 10),
+            laptop: generateProducts("شنطة لابتوب", "لابتوب وتابلت", 10)
+        };
+
+        let cart = [];
+        let currentCategory = 'home';
+
+        function showCategory(catKey) {
+            currentCategory = catKey;
+            openStoreView();
+
+            const buttons = document.querySelectorAll('#categoryMenu button');
+            buttons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === catKey);
+            });
+
+            const isHome = (catKey === 'home');
+            document.getElementById('heroBanner').style.display = isHome ? 'block' : 'none';
+            document.getElementById('homeContactBox').style.display = isHome ? 'block' : 'none';
+            document.getElementById('location').style.display = isHome ? 'block' : 'none';
+
+            const items = productsData[catKey] || [];
+            document.getElementById('sectionTitle').textContent = categoryNames[catKey] || "المنتجات";
+            document.getElementById('productsCount').textContent = `${items.length} منتجات`;
+
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = items.map((item, idx) => `
+                <div class="product-card">
+                    <img src="${item.img}" alt="${item.name}">
+                    <div class="product-info">
+                        <h3>${item.name}</h3>
+                        <p>${item.desc}</p>
+                        <span class="price">${item.price}</span>
+                        <button class="order-btn" onclick="addToCart('${catKey}', ${idx})">الإضافة الى سلة المشتريات</button>
+                    </div>
+                </div>
+            `).join('');
+
+            if (!isHome) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function addToCart(catKey, index) {
+            const product = productsData[catKey][index];
+            const existing = cart.find(item => item.id === product.id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartBadge();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`);
+        }
+
+        function updateCartBadge() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadge').textContent = totalQty;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        function openCartPage() {
+            document.getElementById('storeView').style.display = 'none';
+            document.getElementById('cartPage').style.display = 'block';
+            renderCartItems();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openStoreView(goCat) {
+            document.getElementById('cartPage').style.display = 'none';
+            document.getElementById('storeView').style.display = 'block';
+            if (goCat && goCat !== currentCategory) {
+                showCategory(goCat);
+            }
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        function removeItem(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="cart-empty">سلة المشتريات فارغة حالياً. أضف منتجاتك المفضلة من المتجر!</div>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="cart-items-list">
+                    ${cart.map(item => `
+                        <div class="cart-item">
+                            <img src="${item.img}" alt="${item.name}">
+                            <div class="cart-item-details">
+                                <h4>${item.name}</h4>
+                                <div class="item-cat">${item.category}</div>
+                                <div class="item-price">${item.price}</div>
+                            </div>
+                            <div class="qty-controls">
+                                <button onclick="changeQty('${item.id}', -1)">-</button>
+                                <span>${item.qty}</span>
+                                <button onclick="changeQty('${item.id}', 1)">+</button>
+                            </div>
+                            <button class="remove-btn" onclick="removeItem('${item.id}')">حذف</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        showCategory('home');
+    </script>
 </body>
 </html>
